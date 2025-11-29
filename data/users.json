@@ -1,0 +1,16 @@
+{
+  "1": {
+    "id": "1",
+    "username": "admin",
+    "email": "admin@perspectpro.local",
+    "password_hash": "$2b$12$Pt3p86GpPGwwY.iU0HvnDOg2qjsnk3lZ4VKHfM.Kz.NAzj76o/ZyO",
+    "is_admin": true
+  },
+  "2": {
+    "id": "2",
+    "username": "baka",
+    "email": "rayidok648@gamepec.com",
+    "password_hash": "$2b$12$rOnSl6vdVWpFDCewjclfWuL4MUCxY/J986n6zXRlPnpmJlHLWkJxO",
+    "is_admin": false
+  }
+}

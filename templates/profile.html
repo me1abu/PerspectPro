@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | PerspectPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <span class="logo-icon">◇</span>
+                <span class="logo-text">PerspectPro</span>
+            </a>
+            <nav class="nav">
+                <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+                {% if current_user.is_admin %}
+                <a href="{{ url_for('admin_users') }}" class="nav-link">Admin</a>
+                {% endif %}
+                <a href="{{ url_for('profile') }}" class="nav-link active">Profile</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" style="padding-top: 120px;">
+        <div class="container">
+            <div class="profile-header">
+                <h1 class="page-title">Your Profile</h1>
+                <p class="page-subtitle">Manage your account settings</p>
+            </div>
+            
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages" style="margin-bottom: 2rem;">
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <div class="profile-grid">
+                <!-- Account Info -->
+                <div class="profile-card">
+                    <h2 class="card-title">Account Information</h2>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">Username</span>
+                            <span class="info-value">{{ current_user.username }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <span class="info-value">{{ current_user.email }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Account Type</span>
+                            <span class="info-value">
+                                {% if current_user.is_admin %}
+                                    <span class="badge badge-admin">Administrator</span>
+                                {% else %}
+                                    <span class="badge badge-user">Standard User</span>
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Change Password -->
+                <div class="profile-card">
+                    <h2 class="card-title">Change Password</h2>
+                    <form method="POST" class="profile-form">
+                        <input type="hidden" name="action" value="change_password">
+                        
+                        <div class="form-group">
+                            <label for="current_password" class="form-label">Current Password</label>
+                            <input 
+                                type="password" 
+                                id="current_password" 
+                                name="current_password" 
+                                class="form-input"
+                                required
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="new_password" class="form-label">New Password</label>
+                            <input 
+                                type="password" 
+                                id="new_password" 
+                                name="new_password" 
+                                class="form-input"
+                                required
+                                minlength="6"
+                            >
+                            <span class="form-hint">At least 6 characters</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm_password" class="form-label">Confirm New Password</label>
+                            <input 
+                                type="password" 
+                                id="confirm_password" 
+                                name="confirm_password" 
+                                class="form-input"
+                                required
+                                minlength="6"
+                            >
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            Update Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PerspectPro. Professional perspective correction for real estate photography.</p>
+        </div>
+    </footer>
+</body>
+</html>

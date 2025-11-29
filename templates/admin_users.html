@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | PerspectPro Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <span class="logo-icon">◇</span>
+                <span class="logo-text">PerspectPro</span>
+            </a>
+            <nav class="nav">
+                <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('admin_users') }}" class="nav-link active">Admin</a>
+                <a href="{{ url_for('profile') }}" class="nav-link">Profile</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" style="padding-top: 120px;">
+        <div class="container">
+            <div class="admin-header">
+                <div>
+                    <h1 class="page-title">User Management</h1>
+                    <p class="page-subtitle">Manage registered users and permissions</p>
+                </div>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">{{ users|length }}</span>
+                        <span class="stat-label">Total Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">{{ users|selectattr('is_admin')|list|length }}</span>
+                        <span class="stat-label">Admins</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages" style="margin-bottom: 2rem;">
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Users Table -->
+            <div class="admin-card">
+                <div class="table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr class="{% if user.id == current_user.id %}current-user{% endif %}">
+                                <td class="cell-id">{{ user.id }}</td>
+                                <td class="cell-username">
+                                    {{ user.username }}
+                                    {% if user.id == current_user.id %}
+                                        <span class="badge badge-you">You</span>
+                                    {% endif %}
+                                </td>
+                                <td class="cell-email">{{ user.email }}</td>
+                                <td class="cell-role">
+                                    {% if user.is_admin %}
+                                        <span class="badge badge-admin">Admin</span>
+                                    {% else %}
+                                        <span class="badge badge-user">User</span>
+                                    {% endif %}
+                                </td>
+                                <td class="cell-actions">
+                                    {% if user.id != current_user.id %}
+                                        <form method="POST" action="{{ url_for('admin_toggle_admin', user_id=user.id) }}" class="inline-form">
+                                            <button type="submit" class="btn btn-small btn-secondary" title="Toggle admin status">
+                                                {% if user.is_admin %}
+                                                    Revoke Admin
+                                                {% else %}
+                                                    Grant Admin
+                                                {% endif %}
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ url_for('admin_delete_user', user_id=user.id) }}" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                            <button type="submit" class="btn btn-small btn-danger" title="Delete user">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PerspectPro. Professional perspective correction for real estate photography.</p>
+        </div>
+    </footer>
+</body>
+</html>

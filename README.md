@@ -60,35 +60,6 @@ python app.py
 
 Navigate to `http://localhost:5000`
 
-## Default Admin Account
-
-On first run, a default admin account is created:
-- **Username:** `admin`
-- **Password:** `admin123`
-
-⚠️ **Important:** Change the default admin password immediately after first login!
-
-## Authentication Features
-
-### User Registration
-- Users can create accounts with username, email, and password
-- Password requirements: minimum 6 characters
-- Username requirements: 3-20 characters, alphanumeric only
-
-### User Roles
-- **Standard User:** Can process photos and manage their own files
-- **Administrator:** Full access plus user management
-
-### Admin Panel
-Administrators can:
-- View all registered users
-- Grant/revoke admin privileges
-- Delete user accounts
-
-### Environment Variables
-- `SECRET_KEY` - Flask session secret key (auto-generated if not set)
-- `ALLOW_REGISTRATION` - Set to `false` to disable new registrations
-
 ## Usage
 
 ### Single Photo Correction
@@ -112,55 +83,6 @@ Administrators can:
 5. Click "Process All"
 6. Download individual files or click "Download All (ZIP)"
 
-## Project Structure
-
-```
-perspective-web/
-├── app.py                      # Flask backend application
-├── auth.py                     # Authentication module
-├── perspective_correction.py   # Core perspective correction logic
-├── example_perspective.py      # Standalone example usage
-├── requirements.txt            # Python dependencies
-├── README.md                   # This file
-├── data/
-│   └── users.json             # User data storage
-├── static/
-│   ├── css/
-│   │   ├── style.css          # Main application styles
-│   │   └── auth.css           # Authentication page styles
-│   ├── js/
-│   │   └── app.js             # Frontend JavaScript
-│   ├── uploads/               # Temporary upload storage
-│   └── outputs/               # Corrected image outputs
-└── templates/
-    ├── index.html             # Main application page
-    ├── login.html             # Login page
-    ├── register.html          # Registration page
-    ├── profile.html           # User profile page
-    └── admin_users.html       # Admin user management
-```
-
-## API Endpoints
-
-### Authentication
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/login` | GET/POST | User login page |
-| `/register` | GET/POST | User registration page |
-| `/logout` | GET | User logout |
-| `/profile` | GET/POST | User profile & password change |
-| `/admin/users` | GET | Admin user management |
-
-### Image Processing
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | GET | Main application page (requires login) |
-| `/api/correct-single` | POST | Process single image |
-| `/api/correct-batch` | POST | Process multiple images |
-| `/api/download/<session_id>/<filename>` | GET | Download single file |
-| `/api/download-batch/<session_id>` | GET | Download all as ZIP |
-| `/api/cleanup/<session_id>` | DELETE | Clean up session files |
-
 ## Configuration
 
 ### Correction Parameters
@@ -179,20 +101,6 @@ perspective-web/
 3. **Wide-angle lenses**: Keep lens distortion correction enabled with negative k1
 4. **Telephoto lenses**: Use positive k1 values or disable distortion correction
 5. **Use the comparison slider** to verify corrections before downloading
-
-## Troubleshooting
-
-### "No lines detected" warning
-- Try lowering the sensitivity value
-- Ensure the image has clear vertical lines (walls, door frames, windows)
-
-### Image appears warped
-- Adjust the distortion k1 value
-- Try disabling lens distortion correction for already-corrected images
-
-### Black borders in output
-- Enable "Auto Crop Borders" option
-- This is normal after rotation/transformation
 
 ## License
 
